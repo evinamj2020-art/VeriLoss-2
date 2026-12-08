@@ -1,0 +1,2 @@
+Nombre_observations,Premiere_date,Derniere_date,Valeurs_manquantes,Dates_dupliquees,Volumes_nuls,Volumes_negatifs,Prix_ajustes_invalides,Prix_ajustes_non_finis,Incoherences_OHLC,Symbole,Observations_conservees,Observations_exclues,Taux_conservation_pct
+2745,2016-01-01,2026-11-30,0,0,19,0,0,0,181,NPN.JO,2726,19,99.31

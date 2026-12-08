@@ -1,0 +1,446 @@
+
+/* ==========================================
+   VERILOSS — DESIGN SYSTEM
+   ========================================== */
+
+:root {
+    --emerald-dark: #103D30;
+    --emerald-deep: #047857;
+    --emerald-bright: #10B981;
+    --sage: #94A89E;
+    --sage-light: #E8EFEB;
+    --white: #FFFFFF;
+    --raspberry: #BE3455;
+    --amber: #D6A34B;
+    --charcoal: #26332E;
+    --slate: #64748B;
+}
+
+/* FOND GENERAL */
+
+.stApp {
+    background:
+        radial-gradient(
+            ellipse at 50% 30%,
+            #164638 0%,
+            #0C3026 40%,
+            #071E18 100%
+        );
+    color: #FFFFFF;
+}
+
+.block-container {
+    max-width: 1200px;
+    padding-top: 1.5rem;
+    padding-bottom: 1rem;
+}
+
+/* MASQUER LES ELEMENTS STREAMLIT */
+
+#MainMenu,
+footer,
+[data-testid="stDecoration"] {
+    display: none !important;
+}
+
+/* TYPOGRAPHIE */
+
+h1, h2, h3 {
+    color: #FFFFFF !important;
+}
+
+.stMarkdown p {
+    color: #D5E3DC;
+}
+
+/* IDENTITE VISUELLE */
+
+.brand-name {
+    font-size: 29px;
+    font-weight: 650;
+    letter-spacing: -1px;
+    color: #FFFFFF;
+    margin-top: 4px;
+}
+
+.brand-subtitle {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #94A89E;
+    margin-top: 4px;
+}
+
+/* SECTION D'ACCUEIL */
+
+.hero {
+    text-align: center;
+    padding: 65px 10px 25px;
+    animation: apparition 0.7s ease-out;
+}
+
+.hero-label {
+    color: #A7C9B9;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 25px;
+}
+
+.hero-title {
+    color: #FFFFFF;
+    font-size: clamp(38px, 5vw, 68px);
+    font-weight: 650;
+    line-height: 1.15;
+    letter-spacing: -2px;
+    margin-bottom: 15px;
+}
+
+.hero-slogan {
+    color: #10B981;
+    font-size: clamp(21px, 3vw, 34px);
+    font-weight: 500;
+    letter-spacing: -0.6px;
+    margin-bottom: 25px;
+}
+
+.hero-description {
+    color: #C5D8CE;
+    font-size: 17px;
+    line-height: 1.8;
+    max-width: 650px;
+    margin: 0 auto;
+}
+
+/* BOUTONS PRINCIPAUX */
+
+.stButton > button[kind="primary"] {
+    background: #047857;
+    color: #FFFFFF;
+    border: 1px solid #10B981;
+    border-radius: 8px;
+    min-height: 48px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.stButton > button[kind="primary"]:hover {
+    background: #10B981;
+    color: #071E18;
+    border-color: #10B981;
+    box-shadow: 0 4px 20px rgba(16,185,129,0.15);
+}
+
+/* BOUTONS SECONDAIRES */
+
+.stButton > button[kind="secondary"] {
+    background: transparent;
+    color: #D5E3DC;
+    border: 1px solid #547569;
+    border-radius: 8px;
+    min-height: 42px;
+    transition: all 0.2s ease;
+}
+
+.stButton > button[kind="secondary"]:hover {
+    background: rgba(255,255,255,0.06);
+    color: #FFFFFF;
+    border-color: #10B981;
+}
+
+/* LIENS TEXTUELS */
+
+.stButton > button[kind="tertiary"] {
+    background: transparent;
+    color: #A7BDB1;
+    border: none;
+    font-size: 13px;
+    font-weight: 400;
+}
+
+.stButton > button[kind="tertiary"]:hover {
+    color: #10B981;
+    text-decoration: underline;
+}
+
+/* TROIS PILIERS */
+
+.pillars {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    padding: 20px 0;
+    text-align: center;
+}
+
+.pillar {
+    padding: 15px;
+}
+
+.pillar-title {
+    font-size: 21px;
+    color: #FFFFFF;
+    font-weight: 550;
+    margin-bottom: 8px;
+}
+
+.pillar-description {
+    font-size: 14px;
+    color: #94A89E;
+    line-height: 1.6;
+}
+
+/* PIED DE PAGE */
+
+.veriloss-footer {
+    color: #94A89E;
+    text-align: center;
+    font-size: 12px;
+    padding: 10px 0 20px;
+    line-height: 1.8;
+}
+
+hr {
+    border-color: rgba(148,168,158,0.2);
+    margin: 15px 0 !important;
+}
+
+/* ANIMATION */
+
+@keyframes apparition {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ADAPTATION AUX MOBILES */
+
+@media (max-width: 768px) {
+
+    .hero {
+        padding: 30px 5px 20px;
+    }
+
+    .hero-title {
+        letter-spacing: -1px;
+    }
+
+    .hero-label {
+        letter-spacing: 1.5px;
+    }
+
+    .hero-description {
+        font-size: 15px;
+    }
+
+    .pillars {
+        grid-template-columns: 1fr;
+        gap: 5px;
+    }
+
+    .brand-name {
+        font-size: 24px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .hero {
+        animation: none;
+    }
+
+    .stButton > button {
+        transition: none;
+    }
+}
+
+
+
+/* =========================================
+   VERILOSS - AUTHENTIFICATION
+   ========================================= */
+
+.auth-heading {
+    text-align: center;
+    margin-top: 20px;
+    margin-bottom: 30px;
+}
+
+.auth-heading h1 {
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 650;
+    color: #FFFFFF;
+    letter-spacing: -1px;
+    margin-bottom: 10px;
+}
+
+.auth-heading p {
+    color: #94A89E;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+[data-testid="stTextInput"] input {
+    background-color: #103D30;
+    color: #FFFFFF;
+    border-radius: 8px;
+    min-height: 46px;
+}
+
+[data-testid="stTextInput"] input::placeholder {
+    color: #94A89E;
+}
+
+[data-testid="stTextInput"] label {
+    color: #E8EFEB;
+    font-weight: 500;
+}
+
+[data-testid="stCheckbox"] label {
+    color: #D5E3DC;
+}
+
+[data-testid="stExpander"] {
+    border-color: rgba(148, 168, 158, 0.25);
+    border-radius: 8px;
+}
+
+[data-testid="stFormSubmitButton"] button {
+    min-height: 48px;
+    font-weight: 600;
+    border-radius: 8px;
+}
+
+
+
+/* =========================================
+   VERILOSS - TABLEAU DE BORD
+   ========================================= */
+
+[data-testid="stSidebar"] {
+    background: #103D30;
+    border-right: 1px solid rgba(148,168,158,0.15);
+}
+
+[data-testid="stSidebar"] button {
+    text-align: left;
+    justify-content: flex-start;
+    min-height: 42px;
+    border-radius: 8px;
+}
+
+.sidebar-brand {
+    font-size: 27px;
+    font-weight: 650;
+    color: #FFFFFF;
+    letter-spacing: -0.5px;
+}
+
+.sidebar-subtitle {
+    font-size: 9px;
+    color: #94A89E;
+    letter-spacing: 1.5px;
+    margin-top: 5px;
+}
+
+.dashboard-header {
+    padding: 15px 0 25px;
+}
+
+.dashboard-eyebrow {
+    color: #94A89E;
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.dashboard-header h1 {
+    color: #FFFFFF;
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 650;
+    letter-spacing: -1.5px;
+    margin-bottom: 8px;
+}
+
+.dashboard-header p {
+    color: #94A89E;
+    font-size: 16px;
+}
+
+.dashboard-hero {
+    background: linear-gradient(
+        115deg,
+        #103D30,
+        #164638
+    );
+    border: 1px solid rgba(148,168,158,0.20);
+    border-radius: 18px;
+    padding: 32px;
+    margin-bottom: 15px;
+}
+
+.dashboard-hero .dashboard-eyebrow {
+    color: #10B981;
+}
+
+.dashboard-hero h2 {
+    color: #FFFFFF;
+    font-size: clamp(24px, 3vw, 34px);
+    font-weight: 600;
+    letter-spacing: -0.8px;
+    margin-bottom: 12px;
+}
+
+.dashboard-hero p {
+    color: #D5E3DC;
+    max-width: 680px;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+[data-testid="stMetric"] {
+    background: rgba(16,61,48,0.65);
+    border: 1px solid rgba(148,168,158,0.20);
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.dashboard-empty {
+    border: 1px dashed rgba(148,168,158,0.35);
+    border-radius: 14px;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.empty-title {
+    color: #E8EFEB;
+    font-size: 17px;
+    font-weight: 500;
+    margin-bottom: 10px;
+}
+
+.empty-description {
+    color: #94A89E;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+@media (max-width: 768px) {
+
+    .dashboard-hero {
+        padding: 20px;
+    }
+
+    [data-testid="stMetric"] {
+        padding: 14px;
+    }
+}
+[data-testid="stHeader"] {
+    background: transparent;
+}
