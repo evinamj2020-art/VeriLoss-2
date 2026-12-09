@@ -398,7 +398,8 @@ def estimer_risque_portefeuille(
     horizon=10,
     confiance=0.99,
     n_simulations=10000,
-    seed=42
+    seed=42,
+    retourner_simulations=False
 ):
     """
     Fonction principale du moteur VeriLoss.
@@ -422,5 +423,8 @@ def estimer_risque_portefeuille(
 
     risque["Horizon"] = horizon
     risque["Nombre_actions"] = len(modeles)
+
+    if retourner_simulations:
+        risque["Simulations"] = simulations
 
     return risque

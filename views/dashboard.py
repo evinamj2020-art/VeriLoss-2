@@ -165,24 +165,6 @@ def afficher_tableau_de_bord():
 
     st.divider()
 
-    st.subheader("Analyses récentes")
-
-    st.html("""
-        <div class="dashboard-empty">
-
-            <div class="empty-title">
-                Historique des analyses
-            </div>
-
-            <div class="empty-description">
-                Vos analyses enregistrées apparaîtront
-                ici lorsque cette fonctionnalité
-                sera disponible.
-            </div>
-
-        </div>
-    """)
-
     st.divider()
 
     st.html("""

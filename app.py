@@ -9,6 +9,7 @@ from views.login import afficher_connexion
 from views.dashboard import afficher_tableau_de_bord
 from views.legal import afficher_document_legal
 from views.analysis import afficher_analyse
+from views.navigation import afficher_navigation
 
 from src.database import initialiser_base
 
@@ -101,6 +102,9 @@ def retour_accueil():
 
 page = st.session_state["page"]
 
+if page in {"dashboard", "analysis"}:
+    afficher_navigation()
+
 
 if page == "home":
 
@@ -120,9 +124,11 @@ elif page == "login":
 elif page == "dashboard":
 
     afficher_tableau_de_bord()
+
+
 elif page == "analysis":
 
-    afficher_analyse()    
+    afficher_analyse()
 
 
 elif page == "about":

@@ -56,9 +56,7 @@ def afficher_navigation():
 
         pages = [
             ("Tableau de bord", "dashboard"),
-            ("Nouvelle analyse", "analysis"),
-            ("Historique", "history"),
-            ("Mes rapports", "reports")
+            ("Nouvelle analyse", "analysis")
         ]
 
         for titre, destination in pages:
@@ -101,19 +99,6 @@ def afficher_navigation():
             f"{utilisateur['first_name']} "
             f"{utilisateur['last_name']}"
         )
-
-        if st.button(
-            "Mon compte",
-            key="nav_account",
-            type=(
-                "primary"
-                if page_actuelle == "account"
-                else "tertiary"
-            ),
-            use_container_width=True
-        ):
-
-            naviguer("account")
 
         if st.button(
             "Se déconnecter",
