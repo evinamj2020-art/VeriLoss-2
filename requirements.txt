@@ -17,3 +17,4 @@ pytz
 tzdata
 argon2-cffi==23.1.0
 email-validator>2.0.0
+arch
